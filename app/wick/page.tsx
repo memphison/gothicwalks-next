@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { WICK_URL } from './config';
 
 // WICK, the Gothic Walks guide portal, shown full screen at gothicwalks.com/wick.
 // The portal itself runs on Google Apps Script; showing it inside this page hides
@@ -9,8 +10,6 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const WICK_URL =
-  'https://script.google.com/macros/s/AKfycbykHetkT43Irgi2uR1IWdmuA4zEaX0HskvC3KhumbsHWwCV73HSN1QKf5N6mwwQBdBc4g/exec';
 
 export default async function WickPage({
   searchParams,
