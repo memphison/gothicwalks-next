@@ -11,7 +11,7 @@ const colors = {
   card: '#231f1b',
   line: '#2a2520',
   ink: '#f0ebe0',
-  muted: '#9a9088',
+  muted: '#b3a99f',
   gold: '#b08d57',
   ember: '#c9a46a',
   error: '#d98a72',
@@ -134,13 +134,13 @@ export default function WickLogin({ guide, name, wickUrl }: Props) {
           <rect x="11" y="22" width="12" height="16" rx="1.5" fill="none" stroke={colors.gold} strokeWidth="1.4" />
           <ellipse cx="17" cy="40.5" rx="14" ry="3" fill="none" stroke={colors.gold} strokeWidth="1.4" />
         </svg>
-        <div style={{ fontFamily: 'var(--font-playfair), Georgia, serif', fontSize: 30, letterSpacing: '0.38em', paddingLeft: '0.38em' }}>
+        <div style={{ fontFamily: 'var(--font-playfair), Georgia, serif', fontSize: 34, letterSpacing: '0.38em', paddingLeft: '0.38em' }}>
           WICK
         </div>
-        <div style={{ fontFamily: 'Arial, sans-serif', fontSize: 10, letterSpacing: '0.28em', textTransform: 'uppercase', color: colors.muted }}>
+        <div style={{ fontFamily: 'Arial, sans-serif', fontSize: 12, letterSpacing: '0.2em', textTransform: 'uppercase', color: colors.muted }}>
           Walk Info &amp; Calendar Keeper
         </div>
-        <div style={{ fontStyle: 'italic', color: colors.muted, fontSize: 18, marginTop: 10 }}>
+        <div style={{ fontStyle: 'italic', color: colors.muted, fontSize: 22, marginTop: 10, textAlign: 'center' }}>
           Welcome, {name}. Enter your code.
         </div>
         <input
@@ -158,7 +158,7 @@ export default function WickLogin({ guide, name, wickUrl }: Props) {
             width: '100%',
             textAlign: 'center',
             fontFamily: 'var(--font-playfair), Georgia, serif',
-            fontSize: 30,
+            fontSize: 34,
             letterSpacing: '0.4em',
             padding: '12px 0 12px 0.4em',
             background: colors.card,
@@ -168,7 +168,7 @@ export default function WickLogin({ guide, name, wickUrl }: Props) {
             outline: 'none',
           }}
         />
-        {error ? <div style={{ color: colors.error, fontSize: 16 }}>{error}</div> : null}
+        {error ? <div style={{ color: colors.error, fontSize: 19, textAlign: 'center' }}>{error}</div> : null}
         <button
           type="submit"
           disabled={busy || !code.trim()}
@@ -180,7 +180,7 @@ export default function WickLogin({ guide, name, wickUrl }: Props) {
             background: colors.gold,
             color: colors.paper,
             fontFamily: 'Arial, sans-serif',
-            fontSize: 13,
+            fontSize: 16,
             fontWeight: 600,
             letterSpacing: '0.12em',
             textTransform: 'uppercase',
@@ -190,7 +190,7 @@ export default function WickLogin({ guide, name, wickUrl }: Props) {
         >
           {busy ? 'Lighting the lamp\u2026' : 'Enter'}
         </button>
-        <div style={{ fontStyle: 'italic', color: '#5a5148', marginTop: 18 }}>Keep the night alive.</div>
+        <div style={{ fontStyle: 'italic', color: '#6a6158', marginTop: 18, fontSize: 19 }}>Keep the night alive.</div>
       </form>
     </div>
   );
