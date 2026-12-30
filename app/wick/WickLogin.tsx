@@ -190,7 +190,11 @@ export default function WickLogin({ guide, name, wickUrl }: Props) {
         >
           {busy ? 'Lighting the lamp\u2026' : 'Enter'}
         </button>
-        <div style={{ fontStyle: 'italic', color: '#6a6158', marginTop: 18, fontSize: 19 }}>Keep the night alive.</div>
+        <div style={{ color: colors.muted, fontSize: 17, textAlign: 'center', marginTop: 14, lineHeight: 1.45 }}>
+          Tip: save WICK to your home screen. On iPhone, tap Safari&rsquo;s <b>Share</b> button, then <b>Add to Home Screen</b>.
+          On Android, tap Chrome&rsquo;s <b>&#8942;</b> menu, then <b>Add to Home screen</b>.
+        </div>
+        <div style={{ fontStyle: 'italic', color: '#6a6158', marginTop: 10, fontSize: 19 }}>Keep the night alive.</div>
       </form>
     </div>
   );
