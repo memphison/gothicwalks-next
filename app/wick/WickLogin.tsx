@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore, type FormEvent } from 'react';
 
-type Props = { guide: string; name: string; wickUrl: string };
+type Props = { guide: string; name: string; wickUrl: string; initialToken: string; logout: boolean };
 
 const STORAGE_PREFIX = 'wick:';
 
@@ -44,21 +44,23 @@ function readSaved(guide: string): string {
   }
 }
 
-export default function WickLogin({ guide, name, wickUrl }: Props) {
+export default function WickLogin({ guide, name, wickUrl, initialToken, logout }: Props) {
   // The saved login on this phone. null while the page is still loading.
-  const token = useSyncExternalStore(subscribe, () => readSaved(guide), () => null);
+  // The cookie (read on the server) is the main record; this phone's storage is a backup.
+  const stored = useSyncExternalStore(subscribe, () => readSaved(guide), () => null);
+  const token = logout ? stored : initialToken || stored;
   const [code, setCode] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     // gothicwalks.com/wick/<name>?logout forgets this phone's login.
-    const params = new URLSearchParams(window.location.search);
-    if (params.has('logout')) {
+    if (logout) {
       saveToken(guide, null);
+      fetch(`/api/wick-login?guide=${encodeURIComponent(guide)}`, { method: 'DELETE' }).catch(() => {});
       window.history.replaceState(null, '', window.location.pathname);
     }
-  }, [guide]);
+  }, [guide, logout]);
 
   async function submit(e: FormEvent) {
     e.preventDefault();
