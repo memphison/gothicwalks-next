@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Playfair_Display, EB_Garamond } from "next/font/google";
+import Analytics from "./components/Analytics";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -36,6 +37,8 @@ export default function RootLayout({
     <html lang="en" className={`${playfair.variable} ${garamond.variable}`}>
       <body>
         {children}
+
+        <Analytics />
 
         <Script
           id="metricool-tracker"
