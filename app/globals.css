@@ -615,3 +615,168 @@ details summary::-webkit-details-marker {
   }
 }
 
+/* =============================================
+   READABILITY: LARGER TEXT (Dec 2026)
+   "main:has(#stops)" limits these to the homepage.
+   ============================================= */
+
+/* Small gold headings above each section */
+main:has(#stops) p[class*="tracking-[0.32em]"] {
+  font-size: 1rem !important;
+  line-height: 1.4 !important;
+  letter-spacing: 0.16em !important;
+  margin-bottom: 1rem !important;
+}
+
+/* Hero: darken the photo behind the text */
+main:has(#stops) > section:first-of-type::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 16, 12, 0) 25%,
+    rgba(20, 16, 12, 0.5) 50%,
+    rgba(20, 16, 12, 0.6) 100%
+  );
+}
+
+main:has(#stops) > section:first-of-type p[class*="text-xl"] {
+  font-size: 1.3rem !important;
+  line-height: 1.5 !important;
+  max-width: 36rem !important;
+  margin-top: 1.5rem !important;
+  color: #f3ecdd !important;
+}
+
+/* 90 minutes, 15 guests, and so on */
+main:has(#stops) > section:first-of-type .grid.max-w-3xl > div > div:last-child {
+  font-size: 0.95rem !important;
+  line-height: 1.35 !important;
+  letter-spacing: 0.1em !important;
+  color: #d8ccb4 !important;
+}
+
+/* Body paragraphs */
+main:has(#stops) #walk p.mt-7,
+main:has(#stops) #stops p.mt-6,
+main:has(#stops) #stops article p.mt-3,
+main:has(#stops) #details p.mt-3,
+main:has(#stops) details p {
+  font-size: 1.25rem !important;
+  line-height: 1.55 !important;
+  color: #e0d6c0 !important;
+}
+
+/* Breathing room between headings and text */
+main:has(#stops) #walk p.mt-7,
+main:has(#stops) #stops p.mt-6 {
+  margin-top: 1.5rem !important;
+}
+main:has(#stops) #stops article p.mt-3,
+main:has(#stops) #details p.mt-3,
+main:has(#stops) details p {
+  margin-top: 0.75rem !important;
+}
+
+/* Small groups · Real places · No jump scares */
+main:has(#stops) #walk p.mt-8 {
+  font-size: 1rem !important;
+  line-height: 1.6 !important;
+  letter-spacing: 0.1em !important;
+  margin-top: 1.5rem !important;
+  color: #d8ccb4 !important;
+}
+
+/* Numerals on the route photos */
+main:has(#stops) #stops article p.text-sm {
+  font-size: 1.25rem !important;
+  line-height: 1.4 !important;
+}
+
+/* Labels in the details lists */
+main:has(#stops) #details span:first-child {
+  font-size: 1rem !important;
+  line-height: 1.35 !important;
+  letter-spacing: 0.08em !important;
+  color: #d8ccb4 !important;
+}
+
+/* Review stars and names */
+main:has(#stops) figure > div {
+  font-size: 1.25rem !important;
+  line-height: 1.4 !important;
+}
+main:has(#stops) figcaption {
+  font-size: 1rem !important;
+  line-height: 1.4 !important;
+  letter-spacing: 0.1em !important;
+  color: #d8ccb4 !important;
+}
+
+/* Gold and outline buttons on the homepage */
+main:has(#stops) section .gw-btn-gold,
+main:has(#stops) section .gw-btn-ghost {
+  font-size: 1.05rem !important;
+  letter-spacing: 0.08em !important;
+}
+
+/* Header menu (every page) */
+header .gw-nav-link,
+header .gw-btn-gold-sm {
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+@media (min-width: 960px) {
+  header .gw-nav-link,
+  header .gw-btn-gold-sm {
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+  }
+}
+header nav a[class*="text-sm"],
+header nav .gw-btn-gold {
+  font-size: 1.1rem;
+  letter-spacing: 0.1em;
+}
+header nav a[class*="text-sm"] {
+  color: #e0d6c0;
+}
+
+/* Footer (every page that uses it) */
+footer a[class*="text-4xl"] {
+  font-size: 1.75rem !important;
+  letter-spacing: 0.02em !important;
+}
+footer .flex-wrap a {
+  font-size: 1rem !important;
+  line-height: 1.5;
+  letter-spacing: 0.08em !important;
+  color: #d8ccb4;
+}
+footer p,
+footer p a {
+  font-size: 1rem !important;
+  line-height: 1.5;
+  letter-spacing: 0.02em !important;
+  color: #a89a7e;
+}
+
+/* Keeps the top hero line on one row on phones */
+@media (max-width: 640px) {
+  main:has(#stops) > section:first-of-type p[class*="tracking-[0.32em]"] {
+    font-size: 0.875rem !important;
+    letter-spacing: 0.09em !important;
+  }
+}
+
+/* Lets the larger button text fit its card on tablets */
+main:has(#stops) #details .gw-btn-gold {
+  white-space: normal;
+  text-align: center;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
